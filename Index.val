@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<style>
+body {
+  margin: 0;
+  background: #ece5dd;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.chat {
+  max-width: 400px;
+  margin: 30px auto;
+  background: #fff;
+  border-radius: 10px;
+  padding: 15px;
+}
+
+.msg {
+  background: #dcf8c6;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin: 8px 0;
+  width: fit-content;
+}
+
+.msg.left {
+  background: #f1f0f0;
+}
+
+.buttons {
+  text-align: center;
+  margin-top: 20px;
+}
+
+button {
+  padding: 10px 22px;
+  font-size: 16px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  margin: 8px;
+}
+
+#yes {
+  background: #25d366;
+  color: white;
+}
+
+#no {
+  background: #aaa;
+  color: white;
+  position: absolute;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  font-size: 18px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+</audio>
+
+<div class="chat" id="chatBox">
+  <div class="msg left">Hey ❤️</div>
+  <div class="msg">I’ve been meaning to tell you something 🥺</div>
+  <div class="msg">You make my days brighter 🌸</div>
+  <div class="msg">Life feels better with you in it 💕</div>
+  <div class="msg"><strong>Will you be my Valentine? 💖</strong></div>
+
+  <div class="buttons">
+    <button id="yes" onclick="yesClick()">Yes 💕</button>
+    <button id="no" onmouseover="runAway()">No 😢</button>
+  </div>
+</div>
+
+<script>
+function yesClick() {
+  document.body.innerHTML = `
+    <div style="text-align:center; padding-top:100px;">
+      <h1>🎉 SHE/HE SAID YES!!! 🎉</h1>
+      <h2>Happy Valentine’s Day 💖</h2>
+      <p>You’re officially my Valentine 😘</p>
+    </div>
+  `;
+}
+
+function runAway() {
+  const no = document.getElementById("no");
+  no.style.left = Math.random() * (window.innerWidth - 100) + "px";
+  no.style.top = Math.random() * (window.innerHeight - 50) + "px";
+}
+
+// hearts
+setInterval(() => {
+  const h = document.createElement("div");
+  h.innerHTML = "❤️";
+  h.className = "heart";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.fontSize = Math.random() * 20 + 15 + "px";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
